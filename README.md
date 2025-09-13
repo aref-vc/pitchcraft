@@ -1,36 +1,185 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PitchCraft - AI-Powered Pitch Deck Generator
 
-## Getting Started
+<div align="center">
+  <h3>✨ Create compelling pitch decks in minutes with AI assistance</h3>
+  <p>Version 1.0.0</p>
+</div>
 
-First, run the development server:
+## 🚀 Features
 
+### Core Functionality
+- **AI-Powered Content Generation** - Leverages Google's Gemini API to generate compelling content for each slide
+- **Multi-Step Onboarding Wizard** - Guided flow to collect company information and preferences
+- **Three-Panel Slide Editor** - Professional editing interface with live preview
+- **Dashboard** - Manage multiple pitch decks with search, filter, and quick actions
+- **Template Library** - Start with proven templates from Y Combinator, Sequoia Capital, and more
+
+### Slide Types Supported
+- Title & Vision
+- Problem Statement
+- Solution
+- Market Opportunity
+- Product Demo
+- Business Model
+- Go-to-Market Strategy
+- Competition Analysis
+- Team
+- Financial Projections
+- Traction
+- The Ask
+- Contact Information
+
+### Design & Export
+- Professional themes powered by Shadcn UI
+- Dark/Light mode support
+- Export to PDF, PowerPoint, or shareable links
+- Responsive design for all devices
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14 with TypeScript
+- **UI Library**: Shadcn UI (Radix UI + Tailwind CSS)
+- **State Management**: Zustand
+- **Forms**: React Hook Form + Zod
+- **AI Integration**: Google Gemini API
+- **Database**: Prisma ORM (PostgreSQL ready)
+- **Styling**: Tailwind CSS
+
+## 📦 Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd pitch-deck-generator
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.local.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `.env.local` and add your Gemini API key:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-## Learn More
+Get your API key at: https://makersuite.google.com/app/apikey
 
-To learn more about Next.js, take a look at the following resources:
+4. Run the development server:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000 to see the application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎯 Quick Start
 
-## Deploy on Vercel
+1. **Landing Page** (`/`) - Explore features and templates
+2. **Dashboard** (`/dashboard`) - Manage your pitch decks
+3. **Onboarding** (`/onboarding`) - Start creating a new deck
+4. **Editor** (`/editor`) - Edit and preview your slides
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📁 Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+pitch-deck-generator/
+├── src/
+│   ├── app/                    # Next.js app router pages
+│   │   ├── api/                # API routes for AI operations
+│   │   ├── dashboard/          # Dashboard page
+│   │   ├── editor/             # Slide editor page
+│   │   └── onboarding/         # Onboarding flow
+│   ├── components/
+│   │   ├── ui/                 # Shadcn UI components
+│   │   └── onboarding/         # Onboarding form component
+│   ├── lib/
+│   │   ├── api-client.ts       # Centralized API client
+│   │   ├── gemini/             # Gemini AI integration
+│   │   └── templates.ts        # Slide templates
+│   ├── store/
+│   │   └── editor.ts           # Zustand store
+│   └── types/
+│       └── index.ts            # TypeScript definitions
+├── prisma/
+│   └── schema.prisma           # Database schema
+└── PRD.md                      # Product Requirements Document
+```
+
+## 🔧 Configuration
+
+### Without Gemini API Key
+The app works without an API key by providing mock data. This is useful for development and testing.
+
+### With Gemini API Key
+Add your key to `.env.local` for full AI functionality:
+- Content generation for all slide types
+- Content enhancement
+- Smart suggestions
+- Industry-specific insights
+
+## 🚢 Deployment
+
+### Vercel (Recommended)
+```bash
+vercel
+```
+
+### Docker
+```bash
+docker build -t pitchcraft .
+docker run -p 3000:3000 pitchcraft
+```
+
+## 📝 API Routes
+
+- `POST /api/ai/generate` - Generate slide content
+- `POST /api/ai/enhance` - Enhance existing content
+- `POST /api/ai/suggest` - Get improvement suggestions
+- `GET/POST /api/decks` - CRUD operations for decks (pending implementation)
+
+## 🎨 Customization
+
+### Themes
+Modify themes in `src/app/globals.css` using CSS variables.
+
+### Templates
+Add new templates in `src/lib/templates.ts`.
+
+### Slide Types
+Extend `SlideType` enum in `src/types/index.ts`.
+
+## 🔄 Version History
+
+### v1.0.0 (2025-01-14)
+- Initial release
+- Core pitch deck creation functionality
+- AI-powered content generation
+- Multi-step onboarding
+- Three-panel editor
+- Dashboard for deck management
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+MIT License - feel free to use this project for personal or commercial purposes.
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- UI components from [Shadcn UI](https://ui.shadcn.com/)
+- AI powered by [Google Gemini](https://deepmind.google/technologies/gemini/)
+- Created with [Claude Code](https://claude.ai/code)
+
+---
+
+<div align="center">
+  Made with ❤️ using Claude Code and Shadcn UI
+</div>
