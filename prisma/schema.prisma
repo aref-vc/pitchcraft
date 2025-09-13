@@ -1,0 +1,181 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model for authentication
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  image         String?
+  emailVerified DateTime?
+
+  accounts      Account[]
+  sessions      Session[]
+  pitchDecks    PitchDeck[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// OAuth Account model
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// Session model
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Pitch Deck model
+model PitchDeck {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  description String?
+  template    Template @default(CLASSIC)
+  theme       Theme    @default(MODERN)
+  status      Status   @default(DRAFT)
+
+  // Company information
+  companyName String?
+  industry    String?
+  stage       String?
+  website     String?
+
+  slides      Slide[]
+  versions    Version[]
+  shares      Share[]
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Slide model
+model Slide {
+  id          String     @id @default(cuid())
+  pitchDeckId String
+  type        SlideType
+  order       Int
+  title       String
+  isVisible   Boolean    @default(true)
+
+  // Content fields
+  headline    String?
+  subheadline String?
+  content     Json?      // Flexible JSON field for various content types
+  notes       String?    @db.Text
+
+  // AI-related fields
+  aiGenerated Boolean    @default(false)
+  suggestions Json?      // AI suggestions stored as JSON
+
+  pitchDeck   PitchDeck  @relation(fields: [pitchDeckId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([pitchDeckId, order])
+}
+
+// Version history model
+model Version {
+  id          String    @id @default(cuid())
+  pitchDeckId String
+  version     Int
+  snapshot    Json      // Complete snapshot of the pitch deck
+  changelog   String?
+
+  pitchDeck   PitchDeck @relation(fields: [pitchDeckId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime  @default(now())
+
+  @@unique([pitchDeckId, version])
+}
+
+// Share model for sharing pitch decks
+model Share {
+  id          String    @id @default(cuid())
+  pitchDeckId String
+  shareToken  String    @unique @default(cuid())
+  password    String?
+  expiresAt   DateTime?
+  views       Int       @default(0)
+
+  pitchDeck   PitchDeck @relation(fields: [pitchDeckId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// Enums
+enum Template {
+  CLASSIC
+  SEQUOIA
+  YCOMBINATOR
+  FIVE_HUNDRED
+  CUSTOM
+}
+
+enum Theme {
+  MODERN
+  MINIMAL
+  BOLD
+  ELEGANT
+  TECH
+  CREATIVE
+}
+
+enum Status {
+  DRAFT
+  REVIEW
+  FINAL
+  ARCHIVED
+}
+
+enum SlideType {
+  TITLE
+  PROBLEM
+  SOLUTION
+  MARKET
+  PRODUCT
+  BUSINESS_MODEL
+  GO_TO_MARKET
+  COMPETITION
+  TEAM
+  FINANCIALS
+  TRACTION
+  ASK
+  CONTACT
+  CUSTOM
+}
