@@ -116,24 +116,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Sparkles className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">PitchCraft</span>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost">Settings</Button>
-              <Button variant="ghost">Help</Button>
-              <div className="h-8 w-8 rounded-full bg-primary/10" />
-            </div>
-          </div>
-        </div>
-      </header>
-
+    <div className="bg-background">
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         {/* Page Header */}

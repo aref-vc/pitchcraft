@@ -40,7 +40,17 @@ const onboardingSchema = z.object({
   industry: z.string().min(1, 'Industry is required'),
   stage: z.string().min(1, 'Stage is required'),
   description: z.string().min(10, 'Please provide a brief description'),
-  website: z.string().url().optional().or(z.literal('')),
+  website: z.string().optional().or(z.literal('')).refine(
+    (val) => {
+      if (!val || val === '') return true;
+      // Allow common URL formats and automatically prepend https if missing
+      const urlPattern = /^(https?:\/\/)?([\w\-]+(\.[\w\-]+)+)(\/.*)?$/;
+      return urlPattern.test(val);
+    },
+    {
+      message: 'Please enter a valid website URL (e.g., example.com or https://example.com)'
+    }
+  ),
   targetMarket: z.string().min(1, 'Target market is required'),
   problemStatement: z.string().min(10, 'Please describe the problem'),
   solution: z.string().min(10, 'Please describe your solution'),
@@ -146,6 +156,11 @@ export default function OnboardingForm() {
   };
 
   const onSubmit = async (data: OnboardingFormData) => {
+    // Normalize website URL if provided
+    if (data.website && data.website !== '' && !data.website.startsWith('http')) {
+      data.website = `https://${data.website}`;
+    }
+
     setIsGenerating(true);
     setAiGenerating(true);
 
@@ -182,7 +197,7 @@ export default function OnboardingForm() {
               aiGenerated: true
             };
           } catch (error) {
-            console.error(`Error generating content for slide ${template.type}:`, error);
+            console.log(`Using fallback content for slide ${template.type}`);
             // Return a slide with placeholder content if generation fails
             return {
               id: `slide-${index}`,
@@ -232,7 +247,7 @@ export default function OnboardingForm() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 py-12">
+    <div className="bg-gradient-to-b from-background to-muted/20 py-12">
       <div className="container mx-auto max-w-4xl px-4">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold">Let's Build Your Pitch Deck</h1>
