@@ -44,6 +44,7 @@ import {
   Edit3
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { useEditorStore } from '@/store/editor';
 
 // Mock data - would come from database in real app
 const mockDecks = [
@@ -63,6 +64,83 @@ const mockDecks = [
       subtitle: 'Revolutionizing AI Solutions',
       content: 'Empowering businesses with cutting-edge AI technology solutions.',
       hasChart: true
+    },
+    fullDeck: {
+      id: '1',
+      title: 'TechStartup Pitch Deck',
+      description: 'Series A funding pitch for our AI-powered platform',
+      template: 'CLASSIC',
+      theme: 'MODERN',
+      companyName: 'TechStartup',
+      industry: 'Technology',
+      stage: 'Series A',
+      website: 'https://techstartup.com',
+      slides: [
+        {
+          id: 'slide-1',
+          type: 'TITLE',
+          order: 0,
+          title: 'Title Slide',
+          headline: 'TechStartup',
+          subheadline: 'Revolutionizing AI Solutions',
+          content: { paragraph: 'Empowering businesses with cutting-edge AI technology solutions.' },
+          isVisible: true,
+          aiGenerated: true
+        },
+        {
+          id: 'slide-2',
+          type: 'PROBLEM',
+          order: 1,
+          title: 'Problem',
+          headline: 'The Challenge We\'re Solving',
+          subheadline: 'Businesses struggle with data-driven decision making',
+          content: {
+            paragraph: 'Companies are drowning in data but lack actionable insights.',
+            bullets: ['Manual data analysis is time-consuming', 'Lack of real-time insights', 'Poor data visualization tools']
+          },
+          isVisible: true,
+          aiGenerated: true
+        },
+        {
+          id: 'slide-3',
+          type: 'SOLUTION',
+          order: 2,
+          title: 'Solution',
+          headline: 'AI-Powered Business Intelligence',
+          subheadline: 'Transform your data into actionable insights',
+          content: {
+            paragraph: 'Our AI platform automatically analyzes data and provides real-time insights.',
+            bullets: ['Automated data analysis', 'Real-time dashboard', 'Predictive analytics']
+          },
+          isVisible: true,
+          aiGenerated: true
+        },
+        {
+          id: 'slide-4',
+          type: 'MARKET',
+          order: 3,
+          title: 'Market Opportunity',
+          headline: 'Huge Market Opportunity',
+          subheadline: '$50B TAM in Business Intelligence',
+          content: {
+            paragraph: 'The business intelligence market is rapidly growing.',
+            charts: [{
+              id: 'chart-tam',
+              templateId: 'tam-sam-som',
+              name: 'Market Size',
+              type: 'bar',
+              data: [
+                { market: 'TAM', size: 50000000000, description: 'Total Addressable Market' },
+                { market: 'SAM', size: 5000000000, description: 'Serviceable Addressable Market' },
+                { market: 'SOM', size: 150000000, description: 'Serviceable Obtainable Market' }
+              ],
+              config: { width: 380, height: 240, theme: 'light' }
+            }]
+          },
+          isVisible: true,
+          aiGenerated: true
+        }
+      ]
     }
   },
   {
@@ -81,6 +159,54 @@ const mockDecks = [
       subtitle: 'Strong Growth & Key Metrics',
       content: 'Revenue up 300%, user base expanded to 50K+ active customers.',
       hasChart: true
+    },
+    fullDeck: {
+      id: '2',
+      title: 'Q1 Investor Update',
+      description: 'Quarterly update for existing investors',
+      template: 'SEQUOIA',
+      theme: 'ELEGANT',
+      companyName: 'GrowthCorp',
+      industry: 'SaaS',
+      stage: 'Series B',
+      slides: [
+        {
+          id: 'slide-1',
+          type: 'TITLE',
+          order: 0,
+          title: 'Title Slide',
+          headline: 'Q1 2025 Update',
+          subheadline: 'Strong Growth & Key Metrics',
+          content: { paragraph: 'Revenue up 300%, user base expanded to 50K+ active customers.' },
+          isVisible: true,
+          aiGenerated: true
+        },
+        {
+          id: 'slide-2',
+          type: 'METRICS',
+          order: 1,
+          title: 'Key Metrics',
+          headline: 'Exceptional Q1 Performance',
+          subheadline: 'All metrics ahead of projections',
+          content: {
+            paragraph: 'Strong growth across all key performance indicators.',
+            charts: [{
+              id: 'chart-revenue',
+              templateId: 'revenue-growth',
+              name: 'Revenue Growth',
+              type: 'line',
+              data: [
+                { month: 'Jan', revenue: 450000, projectedRevenue: 400000 },
+                { month: 'Feb', revenue: 520000, projectedRevenue: 450000 },
+                { month: 'Mar', revenue: 680000, projectedRevenue: 500000 }
+              ],
+              config: { width: 380, height: 240, theme: 'light' }
+            }]
+          },
+          isVisible: true,
+          aiGenerated: true
+        }
+      ]
     }
   },
   {
@@ -99,12 +225,50 @@ const mockDecks = [
       subtitle: 'Next Generation Features',
       content: 'Introducing AI-powered analytics and real-time collaboration.',
       hasChart: false
+    },
+    fullDeck: {
+      id: '3',
+      title: 'Product Launch Deck',
+      description: 'Internal presentation for product launch strategy',
+      template: 'YCOMBINATOR',
+      theme: 'TECH',
+      companyName: 'InnovateCorp',
+      industry: 'Software',
+      stage: 'Growth',
+      slides: [
+        {
+          id: 'slide-1',
+          type: 'TITLE',
+          order: 0,
+          title: 'Title Slide',
+          headline: 'Product Launch 2025',
+          subheadline: 'Next Generation Features',
+          content: { paragraph: 'Introducing AI-powered analytics and real-time collaboration.' },
+          isVisible: true,
+          aiGenerated: true
+        },
+        {
+          id: 'slide-2',
+          type: 'PRODUCT',
+          order: 1,
+          title: 'Product Overview',
+          headline: 'Revolutionary New Features',
+          subheadline: 'Built for the future of work',
+          content: {
+            paragraph: 'Our latest product release includes game-changing capabilities.',
+            bullets: ['AI-powered analytics engine', 'Real-time collaboration tools', 'Advanced security features', 'Mobile-first design']
+          },
+          isVisible: true,
+          aiGenerated: true
+        }
+      ]
     }
   }
 ];
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { setDeck } = useEditorStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [decks, setDecks] = useState(mockDecks);
@@ -134,8 +298,11 @@ export default function DashboardPage() {
   };
 
   const handleOpenDeck = (deckId: string) => {
-    // In real app, would load deck data first
-    router.push('/editor');
+    const deck = decks.find(d => d.id === deckId);
+    if (deck?.fullDeck) {
+      setDeck(deck.fullDeck);
+      router.push('/editor');
+    }
   };
 
   const handleStartEdit = (deck: any) => {

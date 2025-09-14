@@ -425,23 +425,23 @@ export default function EditorPage() {
           </div>
 
           {/* Right Panel - Content Editor */}
-          <div className="w-96 border-l bg-muted/30">
+          <div className="w-[480px] border-l bg-muted/30">
             <Tabs defaultValue="content" className="h-full">
-              <TabsList className="w-full rounded-none grid-cols-4">
-                <TabsTrigger value="content" className="flex-1">
-                  <Edit3 className="mr-2 h-4 w-4" />
+              <TabsList className="w-full rounded-none grid-cols-4 h-12">
+                <TabsTrigger value="content" className="flex-1 px-3">
+                  <Edit3 className="mr-1.5 h-4 w-4" />
                   Content
                 </TabsTrigger>
-                <TabsTrigger value="charts" className="flex-1">
-                  <BarChart3 className="mr-2 h-4 w-4" />
+                <TabsTrigger value="charts" className="flex-1 px-3">
+                  <BarChart3 className="mr-1.5 h-4 w-4" />
                   Charts
                 </TabsTrigger>
-                <TabsTrigger value="ai" className="flex-1">
-                  <Sparkles className="mr-2 h-4 w-4" />
+                <TabsTrigger value="ai" className="flex-1 px-3">
+                  <Sparkles className="mr-1.5 h-4 w-4" />
                   AI Tools
                 </TabsTrigger>
-                <TabsTrigger value="design" className="flex-1">
-                  <Palette className="mr-2 h-4 w-4" />
+                <TabsTrigger value="design" className="flex-1 px-3">
+                  <Palette className="mr-1.5 h-4 w-4" />
                   Design
                 </TabsTrigger>
               </TabsList>
