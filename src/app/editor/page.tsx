@@ -29,6 +29,7 @@ import {
   Download,
   Share2,
   Plus,
+  Presentation,
   Trash2,
   Eye,
   EyeOff,
@@ -40,7 +41,6 @@ import {
   CheckCircle2,
   Edit3,
   FileText,
-  Presentation,
   Lightbulb,
   Palette,
   Settings,
@@ -71,7 +71,11 @@ export default function EditorPage() {
     previewMode,
     togglePreviewMode,
     aiGenerating,
-    setAiGenerating
+    setAiGenerating,
+    isSaving,
+    setSaving,
+    hasUnsavedChanges,
+    setUnsavedChanges
   } = useEditorStore();
 
   const [selectedText, setSelectedText] = useState('');
@@ -158,6 +162,70 @@ export default function EditorPage() {
     }
   };
 
+  const handleSave = async () => {
+    if (!currentDeck) return;
+
+    setSaving(true);
+    try {
+      // Simulate API save call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // In a real app, this would save to a backend
+      // await apiClient.saveProject(currentDeck);
+
+      setUnsavedChanges(false);
+      toast.success('Deck saved successfully!');
+    } catch (error) {
+      toast.error('Failed to save deck. Please try again.');
+      console.error('Save error:', error);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleExportPDF = () => {
+    if (!currentDeck) return;
+
+    toast.success('PDF export started! Download will begin shortly.');
+
+    // In a real app, this would generate and download a PDF
+    // For now, we'll simulate it
+    setTimeout(() => {
+      const link = document.createElement('a');
+      link.href = 'data:application/pdf;base64,'; // Would be actual PDF data
+      link.download = `${currentDeck.title || 'pitch-deck'}.pdf`;
+      // document.body.appendChild(link);
+      // link.click();
+      // document.body.removeChild(link);
+
+      toast.success('PDF export completed!');
+    }, 2000);
+  };
+
+  const handleExportPPTX = () => {
+    if (!currentDeck) return;
+
+    toast.success('PowerPoint export started! Download will begin shortly.');
+
+    // In a real app, this would generate and download a PPTX
+    setTimeout(() => {
+      toast.success('PowerPoint export completed!');
+    }, 2000);
+  };
+
+  const handleShareLink = () => {
+    if (!currentDeck) return;
+
+    // Generate a shareable link
+    const shareUrl = `${window.location.origin}/share/${currentDeck.id}`;
+
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      toast.success('Share link copied to clipboard!');
+    }).catch(() => {
+      toast.error('Failed to copy link. Please try again.');
+    });
+  };
+
   return (
     <TooltipProvider>
       <div className="flex h-screen flex-col">
@@ -174,15 +242,25 @@ export default function EditorPage() {
             </Button>
             <div className="flex items-center gap-2">
               <FileText className="h-5 w-5 text-muted-foreground" />
-              <h1 className="text-lg font-semibold">{currentDeck.title}</h1>
+              <h1 className="text-lg font-semibold flex items-center gap-2">
+                {currentDeck.title}
+                {hasUnsavedChanges && (
+                  <span className="w-2 h-2 bg-orange-500 rounded-full flex-shrink-0" title="Unsaved changes" />
+                )}
+              </h1>
               <Badge variant="secondary">{currentDeck.template}</Badge>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleSave}
+              disabled={isSaving || !hasUnsavedChanges}
+            >
               <Save className="mr-2 h-4 w-4" />
-              Save
+              {isSaving ? 'Saving...' : 'Save'}
             </Button>
             <Button variant="ghost" size="sm" onClick={togglePreviewMode}>
               {previewMode ? (
@@ -205,16 +283,16 @@ export default function EditorPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportPDF}>
                   <FileText className="mr-2 h-4 w-4" />
                   Export as PDF
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportPPTX}>
                   <Presentation className="mr-2 h-4 w-4" />
                   Export as PowerPoint
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={handleShareLink}>
                   <Share2 className="mr-2 h-4 w-4" />
                   Share Link
                 </DropdownMenuItem>

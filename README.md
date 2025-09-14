@@ -2,7 +2,7 @@
 
 <div align="center">
   <h3>✨ Create compelling pitch decks in minutes with AI assistance</h3>
-  <p>Version 2.0.0</p>
+  <p>Version 3.0.0</p>
 </div>
 
 ## 🚀 Features
@@ -12,9 +12,10 @@
 - **Multi-Step Onboarding Wizard** - Guided flow to collect company information and preferences
 - **Three-Panel Slide Editor** - Professional editing interface with live preview
 - **Dashboard** - Manage multiple pitch decks with search, filter, and quick actions
-- **Template Library** - Start with proven templates from Y Combinator, Sequoia Capital, and more
-- **✨ NEW: Consistent Navigation** - Seamless navigation between all sections, no more getting trapped in workflows
-- **✨ NEW: JetBrains Mono Typography** - Professional monospace font throughout the application
+- **Template Library** - Start with proven templates from Y Combinator, Sequoia Capital, 500 Startups, and Classic
+- **✨ NEW: Unique Template Structures** - Each framework generates distinct slide sequences based on their methodology
+- **✨ NEW: Enhanced Template Selection** - Dedicated step in onboarding for proper template choice
+- **✨ NEW: Dark Mode Support** - Full dark/light theme switching with system preference detection
 - **✨ NEW: Comprehensive Mock Data** - Works perfectly without API key for development and testing
 
 ### Slide Types Supported
@@ -78,7 +79,7 @@ Get your API key at: https://makersuite.google.com/app/apikey
 npm run dev
 ```
 
-Open http://localhost:3000 to see the application.
+Open http://localhost:3003 to see the application.
 
 ## 🎯 Quick Start
 
@@ -135,7 +136,7 @@ vercel
 ### Docker
 ```bash
 docker build -t pitchcraft .
-docker run -p 3000:3000 pitchcraft
+docker run -p 3003:3000 pitchcraft
 ```
 
 ## 📝 API Routes
@@ -157,6 +158,16 @@ Add new templates in `src/lib/templates.ts`.
 Extend `SlideType` enum in `src/types/index.ts`.
 
 ## 🔄 Version History
+
+### v3.0.0 (2025-09-14)
+- **✨ Unique Template Structures**: Each framework now generates distinct slide sequences
+  - **Sequoia Template**: 11 slides with company purpose and traction focus
+  - **Y Combinator Template**: 11 slides with simple, traction-first approach
+  - **500 Startups Template**: 10 slides with customer acquisition and metrics focus
+  - **Classic Template**: Traditional 10-slide VC structure
+- **🚀 Enhanced Template Selection UX**: Added dedicated step 6 for template confirmation
+- **🌙 Full Dark Mode Support**: Complete dark/light theme system with theme switching
+- **🎯 Template-Specific Content**: Each template generates unique slide structures instead of defaulting to Classic
 
 ### v2.0.0 (2025-01-14)
 - **🚀 Major UX Improvements**: Added consistent navigation header across all pages
