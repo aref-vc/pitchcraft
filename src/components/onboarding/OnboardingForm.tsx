@@ -118,7 +118,8 @@ export default function OnboardingForm() {
     { title: 'Problem & Solution', icon: Lightbulb },
     { title: 'Market & Competition', icon: Target },
     { title: 'Team & Funding', icon: Users },
-    { title: 'Choose Template', icon: Sparkles }
+    { title: 'Choose Template', icon: Sparkles },
+    { title: 'Generate Deck', icon: Sparkles }
   ];
 
   const progress = ((currentStep + 1) / steps.length) * 100;
@@ -129,7 +130,8 @@ export default function OnboardingForm() {
       1: ['problemStatement', 'solution', 'uniqueValue'],
       2: ['targetMarket'],
       3: [], // Optional fields
-      4: ['template']
+      4: ['template'],
+      5: [] // Final step - no additional validation needed
     };
 
     const fields = fieldsToValidate[currentStep];
@@ -525,20 +527,37 @@ export default function OnboardingForm() {
                 )}
 
                 {currentStep === 4 && (
-                  <div className="space-y-4">
+                  <div className="space-y-6">
+                    <div className="text-center space-y-2">
+                      <h3 className="text-lg font-semibold">Choose Your Pitch Deck Template</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Select the template that best fits your startup and investor audience
+                      </p>
+                    </div>
                     <FormField
                       control={form.control}
                       name="template"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Choose a Template</FormLabel>
                           <FormControl>
                             <Tabs defaultValue={field.value} onValueChange={field.onChange}>
-                              <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4">
-                                <TabsTrigger value="CLASSIC">Classic</TabsTrigger>
-                                <TabsTrigger value="SEQUOIA">Sequoia</TabsTrigger>
-                                <TabsTrigger value="YCOMBINATOR">YC</TabsTrigger>
-                                <TabsTrigger value="FIVE_HUNDRED">500</TabsTrigger>
+                              <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 h-auto p-2">
+                                <TabsTrigger value="CLASSIC" className="flex flex-col gap-1 h-auto p-3">
+                                  <span className="text-sm font-medium">📊 Classic</span>
+                                  <span className="text-xs text-muted-foreground">10 slides</span>
+                                </TabsTrigger>
+                                <TabsTrigger value="SEQUOIA" className="flex flex-col gap-1 h-auto p-3">
+                                  <span className="text-sm font-medium">🎯 Sequoia</span>
+                                  <span className="text-xs text-muted-foreground">VC focused</span>
+                                </TabsTrigger>
+                                <TabsTrigger value="YCOMBINATOR" className="flex flex-col gap-1 h-auto p-3">
+                                  <span className="text-sm font-medium">🚀 YC</span>
+                                  <span className="text-xs text-muted-foreground">Demo day</span>
+                                </TabsTrigger>
+                                <TabsTrigger value="FIVE_HUNDRED" className="flex flex-col gap-1 h-auto p-3">
+                                  <span className="text-sm font-medium">⚡ 500</span>
+                                  <span className="text-xs text-muted-foreground">Accelerator</span>
+                                </TabsTrigger>
                               </TabsList>
                               <TabsContent value="CLASSIC" className="mt-4">
                                 <Card>
@@ -567,45 +586,60 @@ export default function OnboardingForm() {
                               <TabsContent value="SEQUOIA" className="mt-4">
                                 <Card>
                                   <CardHeader>
-                                    <CardTitle>Sequoia Capital</CardTitle>
+                                    <CardTitle>Sequoia Capital Template</CardTitle>
                                     <CardDescription>
-                                      Based on Sequoia's investment framework
+                                      Based on Sequoia's investment framework - perfect for VC meetings
                                     </CardDescription>
                                   </CardHeader>
                                   <CardContent>
-                                    <p className="text-sm text-muted-foreground">
-                                      Focuses on market size, product-market fit, and team strength
-                                    </p>
+                                    <div className="space-y-2">
+                                      <p className="text-sm text-muted-foreground">
+                                        Emphasizes market size, product-market fit, and team strength
+                                      </p>
+                                      <div className="text-xs text-muted-foreground">
+                                        <strong>Best for:</strong> Series A+ fundraising, established VCs
+                                      </div>
+                                    </div>
                                   </CardContent>
                                 </Card>
                               </TabsContent>
                               <TabsContent value="YCOMBINATOR" className="mt-4">
                                 <Card>
                                   <CardHeader>
-                                    <CardTitle>Y Combinator</CardTitle>
+                                    <CardTitle>Y Combinator Template</CardTitle>
                                     <CardDescription>
-                                      YC's proven pitch deck format
+                                      YC's proven pitch deck format - optimized for demo day
                                     </CardDescription>
                                   </CardHeader>
                                   <CardContent>
-                                    <p className="text-sm text-muted-foreground">
-                                      Emphasizes problem clarity, traction, and growth potential
-                                    </p>
+                                    <div className="space-y-2">
+                                      <p className="text-sm text-muted-foreground">
+                                        Emphasizes problem clarity, traction, and growth potential
+                                      </p>
+                                      <div className="text-xs text-muted-foreground">
+                                        <strong>Best for:</strong> Early-stage startups, accelerator applications
+                                      </div>
+                                    </div>
                                   </CardContent>
                                 </Card>
                               </TabsContent>
                               <TabsContent value="FIVE_HUNDRED" className="mt-4">
                                 <Card>
                                   <CardHeader>
-                                    <CardTitle>500 Startups</CardTitle>
+                                    <CardTitle>500 Startups Template</CardTitle>
                                     <CardDescription>
-                                      Optimized for accelerator applications
+                                      Optimized for accelerator applications and growth metrics
                                     </CardDescription>
                                   </CardHeader>
                                   <CardContent>
-                                    <p className="text-sm text-muted-foreground">
-                                      Focuses on metrics, growth, and scalability
-                                    </p>
+                                    <div className="space-y-2">
+                                      <p className="text-sm text-muted-foreground">
+                                        Focuses on metrics, growth, and scalability with data-driven approach
+                                      </p>
+                                      <div className="text-xs text-muted-foreground">
+                                        <strong>Best for:</strong> Growth-stage startups, metric-focused investors
+                                      </div>
+                                    </div>
                                   </CardContent>
                                 </Card>
                               </TabsContent>
@@ -615,6 +649,40 @@ export default function OnboardingForm() {
                         </FormItem>
                       )}
                     />
+                  </div>
+                )}
+
+                {currentStep === 5 && (
+                  <div className="space-y-6 text-center">
+                    <div className="space-y-4">
+                      <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Sparkles className="w-8 h-8 text-primary" />
+                      </div>
+                      <h3 className="text-xl font-semibold">Ready to Generate Your Pitch Deck!</h3>
+                      <p className="text-muted-foreground max-w-md mx-auto">
+                        We'll create a professional {form.watch('template')?.toLowerCase().replace('_', ' ')} pitch deck
+                        tailored to your company information.
+                      </p>
+                    </div>
+
+                    <div className="bg-muted/50 rounded-lg p-4 max-w-md mx-auto">
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Company:</span>
+                          <span className="font-medium">{form.watch('companyName')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Industry:</span>
+                          <span className="font-medium">{form.watch('industry')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Template:</span>
+                          <span className="font-medium">
+                            {form.watch('template')?.toLowerCase().replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 )}
 
@@ -639,12 +707,12 @@ export default function OnboardingForm() {
                       {isGenerating ? (
                         <>
                           <Sparkles className="mr-2 h-4 w-4 animate-spin" />
-                          Generating...
+                          Generating Your Deck...
                         </>
                       ) : (
                         <>
                           <Sparkles className="mr-2 h-4 w-4" />
-                          Generate Pitch Deck
+                          Generate {form.watch('template')?.toLowerCase().replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Deck
                         </>
                       )}
                     </Button>
