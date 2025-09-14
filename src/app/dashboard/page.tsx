@@ -38,7 +38,10 @@ import {
   Download,
   Sparkles,
   Grid,
-  List
+  List,
+  Check,
+  X,
+  Edit3
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -54,7 +57,13 @@ const mockDecks = [
     lastUpdated: new Date('2025-01-13'),
     createdAt: new Date('2025-01-10'),
     views: 45,
-    shared: false
+    shared: false,
+    thumbnail: {
+      title: 'TechStartup',
+      subtitle: 'Revolutionizing AI Solutions',
+      content: 'Empowering businesses with cutting-edge AI technology solutions.',
+      hasChart: true
+    }
   },
   {
     id: '2',
@@ -66,7 +75,13 @@ const mockDecks = [
     lastUpdated: new Date('2025-01-12'),
     createdAt: new Date('2025-01-08'),
     views: 120,
-    shared: true
+    shared: true,
+    thumbnail: {
+      title: 'Q1 2025 Update',
+      subtitle: 'Strong Growth & Key Metrics',
+      content: 'Revenue up 300%, user base expanded to 50K+ active customers.',
+      hasChart: true
+    }
   },
   {
     id: '3',
@@ -78,7 +93,13 @@ const mockDecks = [
     lastUpdated: new Date('2025-01-11'),
     createdAt: new Date('2025-01-05'),
     views: 28,
-    shared: false
+    shared: false,
+    thumbnail: {
+      title: 'Product Launch 2025',
+      subtitle: 'Next Generation Features',
+      content: 'Introducing AI-powered analytics and real-time collaboration.',
+      hasChart: false
+    }
   }
 ];
 
@@ -86,7 +107,9 @@ export default function DashboardPage() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [decks] = useState(mockDecks);
+  const [decks, setDecks] = useState(mockDecks);
+  const [editingDeck, setEditingDeck] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
 
   const filteredDecks = decks.filter(deck =>
     deck.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -114,6 +137,62 @@ export default function DashboardPage() {
     // In real app, would load deck data first
     router.push('/editor');
   };
+
+  const handleStartEdit = (deck: any) => {
+    setEditingDeck(deck.id);
+    setEditTitle(deck.title);
+  };
+
+  const handleSaveEdit = (deckId: string) => {
+    if (editTitle.trim()) {
+      setDecks(prevDecks =>
+        prevDecks.map(deck =>
+          deck.id === deckId ? { ...deck, title: editTitle.trim() } : deck
+        )
+      );
+    }
+    setEditingDeck(null);
+    setEditTitle('');
+  };
+
+  const handleCancelEdit = () => {
+    setEditingDeck(null);
+    setEditTitle('');
+  };
+
+  const DeckThumbnail = ({ deck }: { deck: any }) => (
+    <div className="aspect-video bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 rounded-lg p-4 border mb-4 relative overflow-hidden">
+      <div className="h-full flex flex-col justify-between">
+        <div>
+          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200 line-clamp-1">
+            {deck.thumbnail.title}
+          </h3>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-1">
+            {deck.thumbnail.subtitle}
+          </p>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs text-slate-500 dark:text-slate-500 line-clamp-2">
+            {deck.thumbnail.content}
+          </p>
+          {deck.thumbnail.hasChart && (
+            <div className="flex items-end justify-end space-x-1">
+              <div className="h-6 w-1 bg-blue-400 rounded-sm"></div>
+              <div className="h-8 w-1 bg-blue-500 rounded-sm"></div>
+              <div className="h-4 w-1 bg-blue-300 rounded-sm"></div>
+              <div className="h-10 w-1 bg-blue-600 rounded-sm"></div>
+              <div className="h-6 w-1 bg-blue-400 rounded-sm"></div>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="absolute top-2 right-2">
+        <Badge variant="outline" className="text-xs">
+          {deck.template}
+        </Badge>
+      </div>
+    </div>
+  );
 
   return (
     <div className="bg-background">
@@ -198,10 +277,61 @@ export default function DashboardPage() {
                 key={deck.id}
                 className="group relative transition-all hover:shadow-lg"
               >
-                <CardHeader>
+                <div className="p-4 pb-0">
+                  <DeckThumbnail deck={deck} />
+                </div>
+                <CardHeader className="pt-0">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
-                      <CardTitle className="line-clamp-1">{deck.title}</CardTitle>
+                      {editingDeck === deck.id ? (
+                        <div className="flex items-center gap-2">
+                          <Input
+                            value={editTitle}
+                            onChange={(e) => setEditTitle(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                handleSaveEdit(deck.id);
+                              } else if (e.key === 'Escape') {
+                                handleCancelEdit();
+                              }
+                            }}
+                            className="text-lg font-semibold"
+                            autoFocus
+                          />
+                          <Button
+                            size="sm"
+                            onClick={() => handleSaveEdit(deck.id)}
+                            className="h-8 w-8 p-0"
+                          >
+                            <Check className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={handleCancelEdit}
+                            className="h-8 w-8 p-0"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2 group/title">
+                          <CardTitle
+                            className="line-clamp-1 flex-1 cursor-pointer"
+                            onClick={() => handleStartEdit(deck)}
+                          >
+                            {deck.title}
+                          </CardTitle>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleStartEdit(deck)}
+                            className="h-6 w-6 p-0 opacity-0 group-hover/title:opacity-100 transition-opacity"
+                          >
+                            <Edit3 className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      )}
                       <CardDescription className="mt-1 line-clamp-2">
                         {deck.description}
                       </CardDescription>
@@ -220,6 +350,10 @@ export default function DashboardPage() {
                         <DropdownMenuItem>
                           <Eye className="mr-2 h-4 w-4" />
                           Preview
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleStartEdit(deck)}>
+                          <Edit3 className="mr-2 h-4 w-4" />
+                          Rename
                         </DropdownMenuItem>
                         <DropdownMenuItem>
                           <Copy className="mr-2 h-4 w-4" />
