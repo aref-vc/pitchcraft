@@ -2,7 +2,7 @@
 
 <div align="center">
   <h3>✨ Create compelling pitch decks in minutes with AI assistance</h3>
-  <p>Version 1.0.0</p>
+  <p>Version 2.0.0</p>
 </div>
 
 ## 🚀 Features
@@ -13,6 +13,9 @@
 - **Three-Panel Slide Editor** - Professional editing interface with live preview
 - **Dashboard** - Manage multiple pitch decks with search, filter, and quick actions
 - **Template Library** - Start with proven templates from Y Combinator, Sequoia Capital, and more
+- **✨ NEW: Consistent Navigation** - Seamless navigation between all sections, no more getting trapped in workflows
+- **✨ NEW: JetBrains Mono Typography** - Professional monospace font throughout the application
+- **✨ NEW: Comprehensive Mock Data** - Works perfectly without API key for development and testing
 
 ### Slide Types Supported
 - Title & Vision
@@ -154,6 +157,14 @@ Add new templates in `src/lib/templates.ts`.
 Extend `SlideType` enum in `src/types/index.ts`.
 
 ## 🔄 Version History
+
+### v2.0.0 (2025-01-14)
+- **🚀 Major UX Improvements**: Added consistent navigation header across all pages
+- **🔧 Critical Bug Fixes**: Resolved API 500 errors with comprehensive mock data system
+- **🎨 Typography Upgrade**: Implemented JetBrains Mono font throughout the application
+- **✅ Form Enhancements**: Fixed URL validation to accept flexible formats (www.site.com)
+- **📱 Mobile Improvements**: Better responsive design and navigation
+- **⚡ Performance**: Improved error handling and fallback systems
 
 ### v1.0.0 (2025-01-14)
 - Initial release
