@@ -13,50 +13,131 @@ import {
   TrendingUp,
   Shield,
   ChevronRight,
-  CheckCircle2
+  CheckCircle2,
+  Layout
 } from 'lucide-react';
 
 export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/20 py-20 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge className="mb-4" variant="secondary">
-              <Sparkles className="mr-1 h-3 w-3" />
-              AI-Powered Pitch Deck Generator
-            </Badge>
-            <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-6xl">
-              Create Compelling Pitch Decks in{' '}
-              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                Minutes
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-accent/5">
+        {/* Background Effects */}
+        <div className="absolute inset-0">
+          {/* Animated gradient orbs */}
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-primary/20 to-accent/20 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-accent/15 to-primary/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
+
+          {/* Grid pattern overlay */}
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
+        </div>
+
+        <div className="container relative mx-auto px-4 py-20">
+          <div className="mx-auto max-w-5xl text-center">
+            {/* Animated badge */}
+            <div className="mb-8 flex justify-center">
+              <Badge className="bg-primary/10 text-primary border-primary/20 px-6 py-2 text-sm font-medium backdrop-blur-sm hover:bg-primary/20 transition-all duration-300 animate-fade-in">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-primary rounded-full animate-ping"></div>
+                  <Sparkles className="h-4 w-4" />
+                  <span>AI-Powered Pitch Deck Generator</span>
+                </div>
+              </Badge>
+            </div>
+
+            {/* Hero headline with gradient text and animations */}
+            <h1 className="mb-8 text-5xl font-bold tracking-tight md:text-7xl lg:text-8xl leading-tight">
+              <span className="block mb-4">Create Pitch Decks</span>
+              <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+                That Convert
               </span>
             </h1>
-            <p className="mb-8 text-lg text-muted-foreground md:text-xl">
-              Transform your startup idea into a professional pitch deck with AI-powered content generation,
-              proven templates, and beautiful designs that captivate investors.
+
+            {/* Enhanced description */}
+            <p className="mb-12 text-xl text-muted-foreground md:text-2xl max-w-4xl mx-auto leading-relaxed">
+              Transform your startup vision into investor-ready presentations with
+              <span className="text-primary font-semibold"> AI-powered content generation</span>,
+              proven frameworks, and stunning visuals that secure funding.
             </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/editor">
-                <Button size="lg" className="gap-2">
-                  Start Building Free
-                  <ArrowRight className="h-4 w-4" />
+
+            {/* Enhanced CTA buttons */}
+            <div className="flex flex-col gap-6 sm:flex-row sm:justify-center sm:gap-4 mb-16">
+              <Link href="/onboarding">
+                <Button
+                  size="lg"
+                  className="group relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative flex items-center gap-3">
+                    <Sparkles className="h-5 w-5" />
+                    <span>Start Creating Free</span>
+                    <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
+                  </div>
                 </Button>
               </Link>
-              <Link href="#templates">
-                <Button size="lg" variant="outline">
-                  View Templates
+              <Link href="/dashboard">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5 px-8 py-4 text-lg font-semibold rounded-xl backdrop-blur-sm transition-all duration-300 transform hover:scale-105"
+                >
+                  <div className="flex items-center gap-3">
+                    <Layout className="h-5 w-5" />
+                    <span>View Dashboard</span>
+                  </div>
                 </Button>
               </Link>
+            </div>
+
+            {/* Visual indicators */}
+            <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-muted-foreground mb-12">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>No credit card required</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>AI-generated content</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>Export to PDF/PowerPoint</span>
+              </div>
+            </div>
+
+            {/* Floating preview mockup */}
+            <div className="relative mx-auto max-w-4xl">
+              <div className="relative bg-card/80 backdrop-blur-md rounded-2xl border border-border/50 shadow-2xl p-2 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                <div className="bg-gradient-to-br from-background to-muted/20 rounded-xl p-8 border border-border/30">
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                      <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                      <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                    </div>
+                    <Badge variant="secondary" className="text-xs">PitchCraft Editor</Badge>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="h-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-full w-3/4"></div>
+                    <div className="h-3 bg-muted/40 rounded-full w-full"></div>
+                    <div className="h-3 bg-muted/40 rounded-full w-5/6"></div>
+                    <div className="grid grid-cols-3 gap-4 mt-6">
+                      <div className="h-20 bg-primary/10 rounded-lg border border-primary/20"></div>
+                      <div className="h-20 bg-accent/10 rounded-lg border border-accent/20"></div>
+                      <div className="h-20 bg-muted/20 rounded-lg"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Decorative elements */}
-        <div className="absolute left-0 top-0 -z-10 h-full w-full">
-          <div className="absolute left-1/4 top-1/4 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute right-1/4 bottom-1/4 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-primary/30 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-primary rounded-full mt-2 animate-pulse"></div>
+          </div>
         </div>
       </section>
 

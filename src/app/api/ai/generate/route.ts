@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SlideType } from '@/types';
 
-// Initialize Gemini only if API key is available
+// Initialize Gemini only if API key is available and valid
 let genAI: GoogleGenerativeAI | null = null;
 let model: any = null;
 
-if (process.env.GEMINI_API_KEY) {
-  genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const apiKey = process.env.GEMINI_API_KEY;
+if (apiKey && apiKey !== 'your_gemini_api_key_here' && !apiKey.startsWith('your_')) {
+  genAI = new GoogleGenerativeAI(apiKey);
   model = genAI.getGenerativeModel({ model: 'gemini-pro' });
 }
 
@@ -39,10 +40,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(content);
   } catch (error) {
     console.error('Error generating content:', error);
-    return NextResponse.json(
-      { error: 'Failed to generate content' },
-      { status: 500 }
-    );
+    // If API call fails, fallback to mock data
+    console.log('Falling back to mock data due to error');
+    return NextResponse.json(getMockContent(slideType, companyInfo));
   }
 }
 
