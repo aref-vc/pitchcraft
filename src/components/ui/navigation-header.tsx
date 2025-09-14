@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sparkles, Home, Layout, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ModeToggle } from '@/components/ui/mode-toggle';
 
 export function NavigationHeader() {
   const pathname = usePathname();
@@ -68,8 +69,9 @@ export function NavigationHeader() {
           })}
         </nav>
 
-        {/* Right side - could add user menu, settings, etc. */}
+        {/* Right side - theme toggle and settings */}
         <div className="ml-auto flex items-center gap-2">
+          <ModeToggle />
           <Button variant="ghost" size="sm">
             <Settings className="h-4 w-4" />
             <span className="hidden sm:ml-2 sm:inline">Settings</span>

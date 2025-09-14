@@ -59,6 +59,7 @@ export default function EditorPage() {
     currentSlideIndex,
     setCurrentSlide,
     updateSlideContent,
+    updateDeckInfo,
     addSlide,
     removeSlide,
     reorderSlides,
@@ -540,15 +541,34 @@ export default function EditorPage() {
                       <CardTitle className="text-sm">Theme</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-2 gap-2">
-                        {['MODERN', 'MINIMAL', 'BOLD', 'ELEGANT', 'TECH', 'CREATIVE'].map((theme) => (
+                      <div className="grid grid-cols-2 gap-3">
+                        {[
+                          { name: 'MODERN', colors: ['bg-slate-600', 'bg-blue-500', 'bg-gray-400'], icon: '🚀' },
+                          { name: 'MINIMAL', colors: ['bg-gray-800', 'bg-white', 'bg-gray-300'], icon: '✨' },
+                          { name: 'BOLD', colors: ['bg-red-600', 'bg-yellow-500', 'bg-orange-500'], icon: '⚡' },
+                          { name: 'ELEGANT', colors: ['bg-purple-600', 'bg-pink-400', 'bg-indigo-400'], icon: '💎' },
+                          { name: 'TECH', colors: ['bg-cyan-600', 'bg-green-500', 'bg-teal-400'], icon: '🔬' },
+                          { name: 'CREATIVE', colors: ['bg-pink-600', 'bg-yellow-400', 'bg-purple-400'], icon: '🎨' }
+                        ].map((theme) => (
                           <Button
-                            key={theme}
-                            variant={currentDeck.theme === theme ? 'default' : 'outline'}
+                            key={theme.name}
+                            variant={currentDeck.theme === theme.name ? 'default' : 'outline'}
                             size="sm"
-                            className="w-full"
+                            className="w-full h-auto p-3 flex flex-col gap-2"
+                            onClick={() => {
+                              updateDeckInfo({ theme: theme.name });
+                              toast.success(`Applied ${theme.name.toLowerCase()} theme`);
+                            }}
                           >
-                            {theme}
+                            <div className="flex items-center gap-1.5">
+                              <span>{theme.icon}</span>
+                              <span className="text-xs font-medium">{theme.name}</span>
+                            </div>
+                            <div className="flex gap-1">
+                              {theme.colors.map((color, i) => (
+                                <div key={i} className={`w-3 h-3 rounded-sm ${color}`} />
+                              ))}
+                            </div>
                           </Button>
                         ))}
                       </div>

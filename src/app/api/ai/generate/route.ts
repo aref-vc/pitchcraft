@@ -13,8 +13,14 @@ if (apiKey && apiKey !== 'your_gemini_api_key_here' && !apiKey.startsWith('your_
 }
 
 export async function POST(request: NextRequest) {
+  let slideType: SlideType;
+  let companyInfo: any;
+
   try {
-    const { slideType, companyInfo, context } = await request.json();
+    const requestData = await request.json();
+    slideType = requestData.slideType;
+    companyInfo = requestData.companyInfo;
+    const context = requestData.context;
 
     if (!slideType || !companyInfo) {
       return NextResponse.json(
@@ -42,7 +48,10 @@ export async function POST(request: NextRequest) {
     console.error('Error generating content:', error);
     // If API call fails, fallback to mock data
     console.log('Falling back to mock data due to error');
-    return NextResponse.json(getMockContent(slideType, companyInfo));
+    // Provide default values if variables weren't initialized
+    const safeSlideType = slideType || SlideType.CUSTOM;
+    const safeCompanyInfo = companyInfo || { name: 'Your Company', industry: 'Technology' };
+    return NextResponse.json(getMockContent(safeSlideType, safeCompanyInfo));
   }
 }
 
