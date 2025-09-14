@@ -29,7 +29,7 @@ export interface SlideContent {
   paragraph?: string;
   metrics?: Metric[];
   images?: ImageData[];
-  charts?: ChartData;
+  charts?: ChartData[];
 }
 
 export interface Metric {
@@ -47,9 +47,16 @@ export interface ImageData {
 }
 
 export interface ChartData {
-  type: 'bar' | 'line' | 'pie' | 'area' | 'funnel';
+  id: string;
+  templateId: string;
+  name: string;
+  type: 'bar' | 'line' | 'pie' | 'area' | 'funnel' | 'radar' | 'scatter';
   data: any[];
-  config?: any;
+  config: {
+    width: number;
+    height: number;
+    theme: 'light' | 'dark';
+  };
 }
 
 // AI-related types

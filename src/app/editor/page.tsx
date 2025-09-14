@@ -43,7 +43,8 @@ import {
   Presentation,
   Lightbulb,
   Palette,
-  Settings
+  Settings,
+  BarChart3
 } from 'lucide-react';
 import { useEditorStore } from '@/store/editor';
 import { SlideType } from '@/types';
@@ -51,6 +52,9 @@ import { TEMPLATES } from '@/lib/templates';
 import { apiClient } from '@/lib/api-client';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { Charts } from '@/components/charts/Charts';
+import { ChartRenderer } from '@/components/charts/ChartRenderer';
+import { getChartById } from '@/components/charts/chart-templates';
 
 export default function EditorPage() {
   const router = useRouter();
@@ -73,6 +77,17 @@ export default function EditorPage() {
   const [selectedText, setSelectedText] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [suggestions, setSuggestions] = useState<string[]>([]);
+
+  const handleChartSelect = (chart: any) => {
+    if (!currentSlide) return;
+
+    const currentCharts = currentSlide.content?.charts || [];
+    const updatedCharts = [...currentCharts, chart];
+
+    updateSlideContent(currentSlide.id, {
+      charts: updatedCharts
+    });
+  };
 
   // Redirect if no deck
   useEffect(() => {
@@ -340,6 +355,45 @@ export default function EditorPage() {
                           {currentSlide.content.paragraph}
                         </p>
                       )}
+
+                      {currentSlide.content?.charts && currentSlide.content.charts.length > 0 && (
+                        <div className="space-y-4">
+                          {currentSlide.content.charts.map((chart) => {
+                            const template = getChartById(chart.templateId);
+                            if (!template) return null;
+
+                            return (
+                              <div key={chart.id} className="bg-muted/20 rounded-lg p-4">
+                                <div className="flex items-center justify-between mb-3">
+                                  <h3 className="text-sm font-medium flex items-center gap-2">
+                                    <span className="text-base">{template.icon}</span>
+                                    {chart.name}
+                                  </h3>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => {
+                                      const updatedCharts = currentSlide.content?.charts?.filter(c => c.id !== chart.id) || [];
+                                      updateSlideContent(currentSlide.id, { charts: updatedCharts });
+                                    }}
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </div>
+                                <div className="w-full bg-white/5 rounded-md p-3 border border-white/10">
+                                  <ChartRenderer
+                                    template={template}
+                                    data={chart.data}
+                                    width={380}
+                                    height={240}
+                                    theme={chart.config.theme}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   )}
                 </CardContent>
@@ -373,10 +427,14 @@ export default function EditorPage() {
           {/* Right Panel - Content Editor */}
           <div className="w-96 border-l bg-muted/30">
             <Tabs defaultValue="content" className="h-full">
-              <TabsList className="w-full rounded-none">
+              <TabsList className="w-full rounded-none grid-cols-4">
                 <TabsTrigger value="content" className="flex-1">
                   <Edit3 className="mr-2 h-4 w-4" />
                   Content
+                </TabsTrigger>
+                <TabsTrigger value="charts" className="flex-1">
+                  <BarChart3 className="mr-2 h-4 w-4" />
+                  Charts
                 </TabsTrigger>
                 <TabsTrigger value="ai" className="flex-1">
                   <Sparkles className="mr-2 h-4 w-4" />
@@ -464,6 +522,13 @@ export default function EditorPage() {
                       </div>
                     </>
                   )}
+                </TabsContent>
+
+                <TabsContent value="charts" className="h-full">
+                  <Charts
+                    onChartSelect={handleChartSelect}
+                    currentTheme={currentDeck.theme === 'dark' ? 'dark' : 'light'}
+                  />
                 </TabsContent>
 
                 <TabsContent value="ai" className="p-4 space-y-4">
