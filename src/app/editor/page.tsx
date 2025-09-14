@@ -55,6 +55,7 @@ import { toast } from 'sonner';
 import { Charts } from '@/components/charts/Charts';
 import { ChartRenderer } from '@/components/charts/ChartRenderer';
 import { getChartById } from '@/components/charts/chart-templates';
+import { SlideRenderer } from '@/components/slide/SlideRenderer';
 
 export default function EditorPage() {
   const router = useRouter();
@@ -402,80 +403,31 @@ export default function EditorPage() {
           {/* Center Panel - Live Preview */}
           <div className="flex-1 bg-background p-6">
             <div className="mx-auto max-w-4xl">
-              <Card className="aspect-video">
-                <CardContent className="flex h-full flex-col justify-center p-12">
-                  {currentSlide && (
-                    <div className="space-y-6">
-                      <div>
-                        <h1 className="text-4xl font-bold">
-                          {currentSlide.headline || 'Add a headline'}
-                        </h1>
-                        {currentSlide.subheadline && (
-                          <p className="mt-2 text-xl text-muted-foreground">
-                            {currentSlide.subheadline}
-                          </p>
-                        )}
+              <div className="aspect-video overflow-hidden rounded-lg border shadow-sm">
+                {currentSlide ? (
+                  <SlideRenderer
+                    slideType={currentSlide.type}
+                    title={currentSlide.title}
+                    headline={currentSlide.headline}
+                    subheadline={currentSlide.subheadline}
+                    content={currentSlide.content}
+                    theme={currentDeck.theme || 'MODERN'}
+                    className="h-full"
+                  />
+                ) : (
+                  <div className="flex aspect-video flex-col justify-center items-center p-12 bg-background">
+                    <div className="text-center space-y-4">
+                      <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center">
+                        <Plus className="w-8 h-8 text-muted-foreground" />
                       </div>
-
-                      {currentSlide.content?.bullets && currentSlide.content.bullets.length > 0 && (
-                        <ul className="space-y-2">
-                          {currentSlide.content.bullets.map((bullet, index) => (
-                            <li key={index} className="flex items-start gap-2">
-                              <span className="mt-1 h-2 w-2 rounded-full bg-primary" />
-                              <span className="text-lg">{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {currentSlide.content?.paragraph && (
-                        <p className="text-lg leading-relaxed">
-                          {currentSlide.content.paragraph}
-                        </p>
-                      )}
-
-                      {currentSlide.content?.charts && currentSlide.content.charts.length > 0 && (
-                        <div className="space-y-4">
-                          {currentSlide.content.charts.map((chart) => {
-                            const template = getChartById(chart.templateId);
-                            if (!template) return null;
-
-                            return (
-                              <div key={chart.id} className="bg-muted/20 rounded-lg p-4">
-                                <div className="flex items-center justify-between mb-3">
-                                  <h3 className="text-sm font-medium flex items-center gap-2">
-                                    <span className="text-base">{template.icon}</span>
-                                    {chart.name}
-                                  </h3>
-                                  <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={() => {
-                                      const updatedCharts = currentSlide.content?.charts?.filter(c => c.id !== chart.id) || [];
-                                      updateSlideContent(currentSlide.id, { charts: updatedCharts });
-                                    }}
-                                  >
-                                    <Trash2 className="h-4 w-4" />
-                                  </Button>
-                                </div>
-                                <div className="w-full bg-white/5 rounded-md p-3 border border-white/10">
-                                  <ChartRenderer
-                                    template={template}
-                                    data={chart.data}
-                                    width={380}
-                                    height={240}
-                                    theme={chart.config.theme}
-                                  />
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
+                      <div>
+                        <h2 className="text-2xl font-semibold">No slide selected</h2>
+                        <p className="text-muted-foreground">Select a slide from the navigator to start editing</p>
+                      </div>
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+                  </div>
+                )}
+              </div>
 
               {/* Preview Controls */}
               <div className="mt-4 flex items-center justify-center gap-2">
