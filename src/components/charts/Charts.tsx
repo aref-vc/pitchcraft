@@ -208,12 +208,12 @@ export function Charts({ onChartSelect, currentTheme = 'light' }: ChartsProps) {
                     </div>
                   </CardHeader>
                   <CardContent className="p-3 pt-0">
-                    <div className="bg-muted/30 rounded-lg p-3 h-[120px] flex items-center justify-center">
+                    <div className="bg-muted/30 rounded-lg p-2 h-[160px] flex items-center justify-center">
                       <div className="w-full h-full">
                         <ChartRenderer
                           template={template}
-                          width={260}
-                          height={100}
+                          width={240}
+                          height={140}
                           theme={currentTheme}
                         />
                       </div>
@@ -259,13 +259,13 @@ export function Charts({ onChartSelect, currentTheme = 'light' }: ChartsProps) {
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-3 pt-0">
-                      <div className="bg-muted/30 rounded-lg p-3 h-[180px] flex items-center justify-center">
+                      <div className="bg-muted/30 rounded-lg p-2 h-[220px] flex items-center justify-center">
                         <div className="w-full h-full">
                           <ChartRenderer
                             template={selectedTemplate}
                             data={customData ? JSON.parse(customData) : undefined}
-                            width={320}
-                            height={160}
+                            width={380}
+                            height={200}
                             theme={currentTheme}
                           />
                         </div>

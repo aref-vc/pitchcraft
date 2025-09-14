@@ -35,8 +35,22 @@ interface ChartRendererProps {
 }
 
 const COLORS = {
-  light: ['#8884d8', '#82ca9d', '#ffc658', '#ff7300', '#00ff00', '#0088fe'],
-  dark: ['#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#06b6d4', '#8b5a2b']
+  light: ['#FF2157', '#5EA500', '#2C7FFF', '#EFB200', '#ff7300', '#8884d8'],
+  dark: ['#FF2157', '#5EA500', '#2C7FFF', '#EFB200', '#ff7300', '#8b5cf6']
+};
+
+// Helper function to format numbers for financial charts
+const formatValue = (value: number): string => {
+  if (value >= 1000000000) {
+    return `$${(value / 1000000000).toFixed(1)}B`;
+  }
+  if (value >= 1000000) {
+    return `$${(value / 1000000).toFixed(1)}M`;
+  }
+  if (value >= 1000) {
+    return `$${(value / 1000).toFixed(0)}K`;
+  }
+  return `$${value.toLocaleString()}`;
 };
 
 export function ChartRenderer({
@@ -50,11 +64,18 @@ export function ChartRenderer({
   const textColor = theme === 'dark' ? '#e5e7eb' : '#374151';
   const gridColor = theme === 'dark' ? '#374151' : '#e5e7eb';
 
+  // Scale font sizes and dimensions based on chart dimensions
+  const baseFontSize = Math.min(width, height) / 28; // Balanced font scaling
+  const tickFontSize = Math.max(9, Math.min(12, baseFontSize));
+  const legendFontSize = Math.max(9, Math.min(11, baseFontSize));
+  const strokeWidth = Math.max(1, Math.min(3, Math.floor(baseFontSize / 3)));
+  const dotRadius = Math.max(2, Math.min(5, Math.floor(baseFontSize / 2)));
+
   const commonProps = {
     width,
     height,
     data,
-    margin: { top: 20, right: 30, left: 20, bottom: 5 }
+    margin: { top: 15, right: 15, left: 15, bottom: 15 }
   };
 
   const renderLineChart = () => (
@@ -63,12 +84,13 @@ export function ChartRenderer({
         <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
         <XAxis
           dataKey={Object.keys(data[0] || {})[0]}
-          tick={{ fill: textColor, fontSize: 12 }}
+          tick={{ fill: textColor, fontSize: tickFontSize }}
           axisLine={{ stroke: gridColor }}
         />
         <YAxis
-          tick={{ fill: textColor, fontSize: 12 }}
+          tick={{ fill: textColor, fontSize: tickFontSize }}
           axisLine={{ stroke: gridColor }}
+          tickFormatter={(value) => template.category === 'financial' ? formatValue(value) : value}
         />
         <Tooltip
           contentStyle={{
@@ -76,17 +98,23 @@ export function ChartRenderer({
             border: `1px solid ${gridColor}`,
             color: textColor
           }}
+          formatter={(value, name) => [
+            template.category === 'financial' && typeof value === 'number' ? formatValue(value) : value,
+            name
+          ]}
         />
-        <Legend />
+        <Legend
+          wrapperStyle={{ fontSize: `${Math.max(8, tickFontSize - 2)}px` }}
+        />
         {Object.keys(data[0] || {}).slice(1).map((key, index) => (
           <Line
             key={key}
             type="monotone"
             dataKey={key}
             stroke={colors[index % colors.length]}
-            strokeWidth={2}
-            dot={{ r: 4 }}
-            activeDot={{ r: 6 }}
+            strokeWidth={strokeWidth}
+            dot={{ r: dotRadius }}
+            activeDot={{ r: dotRadius + 1 }}
           />
         ))}
       </LineChart>
@@ -99,12 +127,13 @@ export function ChartRenderer({
         <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
         <XAxis
           dataKey={Object.keys(data[0] || {})[0]}
-          tick={{ fill: textColor, fontSize: 12 }}
+          tick={{ fill: textColor, fontSize: tickFontSize }}
           axisLine={{ stroke: gridColor }}
         />
         <YAxis
-          tick={{ fill: textColor, fontSize: 12 }}
+          tick={{ fill: textColor, fontSize: tickFontSize }}
           axisLine={{ stroke: gridColor }}
+          tickFormatter={(value) => template.category === 'financial' ? formatValue(value) : value}
         />
         <Tooltip
           contentStyle={{
@@ -112,8 +141,14 @@ export function ChartRenderer({
             border: `1px solid ${gridColor}`,
             color: textColor
           }}
+          formatter={(value, name) => [
+            template.category === 'financial' && typeof value === 'number' ? formatValue(value) : value,
+            name
+          ]}
         />
-        <Legend />
+        <Legend
+          wrapperStyle={{ fontSize: `${Math.max(8, tickFontSize - 2)}px` }}
+        />
         {Object.keys(data[0] || {}).slice(1).map((key, index) => (
           <Bar
             key={key}
@@ -132,12 +167,13 @@ export function ChartRenderer({
         <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
         <XAxis
           dataKey={Object.keys(data[0] || {})[0]}
-          tick={{ fill: textColor, fontSize: 12 }}
+          tick={{ fill: textColor, fontSize: tickFontSize }}
           axisLine={{ stroke: gridColor }}
         />
         <YAxis
-          tick={{ fill: textColor, fontSize: 12 }}
+          tick={{ fill: textColor, fontSize: tickFontSize }}
           axisLine={{ stroke: gridColor }}
+          tickFormatter={(value) => template.category === 'financial' ? formatValue(value) : value}
         />
         <Tooltip
           contentStyle={{
@@ -145,8 +181,14 @@ export function ChartRenderer({
             border: `1px solid ${gridColor}`,
             color: textColor
           }}
+          formatter={(value, name) => [
+            template.category === 'financial' && typeof value === 'number' ? formatValue(value) : value,
+            name
+          ]}
         />
-        <Legend />
+        <Legend
+          wrapperStyle={{ fontSize: `${Math.max(8, tickFontSize - 2)}px` }}
+        />
         {Object.keys(data[0] || {}).slice(1).map((key, index) => (
           <Area
             key={key}
@@ -203,10 +245,10 @@ export function ChartRenderer({
         <PolarGrid stroke={gridColor} />
         <PolarAngleAxis
           dataKey={Object.keys(data[0] || {})[0]}
-          tick={{ fill: textColor, fontSize: 11 }}
+          tick={{ fill: textColor, fontSize: Math.max(8, tickFontSize - 1) }}
         />
         <PolarRadiusAxis
-          tick={{ fill: textColor, fontSize: 10 }}
+          tick={{ fill: textColor, fontSize: Math.max(7, tickFontSize - 2) }}
           tickCount={6}
         />
         {Object.keys(data[0] || {}).slice(1).map((key, index) => (
@@ -217,10 +259,12 @@ export function ChartRenderer({
             stroke={colors[index % colors.length]}
             fill={colors[index % colors.length]}
             fillOpacity={0.2}
-            strokeWidth={2}
+            strokeWidth={strokeWidth}
           />
         ))}
-        <Legend />
+        <Legend
+          wrapperStyle={{ fontSize: `${Math.max(8, tickFontSize - 2)}px` }}
+        />
         <Tooltip
           contentStyle={{
             backgroundColor: theme === 'dark' ? '#1f2937' : '#ffffff',
@@ -248,11 +292,11 @@ export function ChartRenderer({
           data={funnelData}
         >
           <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
-          <XAxis type="number" tick={{ fill: textColor, fontSize: 12 }} />
+          <XAxis type="number" tick={{ fill: textColor, fontSize: tickFontSize }} />
           <YAxis
             type="category"
             dataKey="stage"
-            tick={{ fill: textColor, fontSize: 12 }}
+            tick={{ fill: textColor, fontSize: tickFontSize }}
             width={100}
           />
           <Tooltip
