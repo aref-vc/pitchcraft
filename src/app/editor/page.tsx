@@ -56,6 +56,9 @@ import { Charts } from '@/components/charts/Charts';
 import { ChartRenderer } from '@/components/charts/ChartRenderer';
 import { getChartById } from '@/components/charts/chart-templates';
 import { SlideRenderer } from '@/components/slide/SlideRenderer';
+import { EditableSlideRenderer } from '@/components/slide/EditableSlideRenderer';
+import { SlideThumbnail } from '@/components/slide/SlideThumbnail';
+import { RichTextEditor } from '@/components/editor/RichTextEditor';
 
 export default function EditorPage() {
   const router = useRouter();
@@ -305,7 +308,7 @@ export default function EditorPage() {
         {/* Main Editor */}
         <div className="flex flex-1 overflow-hidden">
           {/* Left Panel - Slide Navigator */}
-          <div className="w-64 border-r bg-muted/30">
+          <div className="w-80 border-r bg-muted/30">
             <div className="flex items-center justify-between p-4">
               <h2 className="text-sm font-semibold">Slides</h2>
               <DropdownMenu>
@@ -328,73 +331,77 @@ export default function EditorPage() {
             </div>
 
             <ScrollArea className="h-[calc(100vh-8rem)]">
-              <div className="space-y-2 p-2">
+              <div className="space-y-4 p-3">
                 {currentDeck.slides.map((slide, index) => (
-                  <Card
-                    key={slide.id}
-                    className={cn(
-                      'cursor-pointer transition-all',
-                      currentSlideIndex === index && 'ring-2 ring-primary'
-                    )}
-                    onClick={() => setCurrentSlide(index)}
-                  >
-                    <CardHeader className="p-3">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-medium text-muted-foreground">
-                              {index + 1}
-                            </span>
-                            <h3 className="text-sm font-medium">{slide.title}</h3>
-                          </div>
-                          <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
-                            {slide.headline || 'No content yet'}
-                          </p>
-                        </div>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0">
-                              <MoreVertical className="h-3 w-3" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem onClick={() => duplicateSlide(slide.id)}>
-                              <Copy className="mr-2 h-4 w-4" />
-                              Duplicate
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => handleMoveSlide('up')}
-                              disabled={index === 0}
-                            >
-                              <ChevronUp className="mr-2 h-4 w-4" />
-                              Move Up
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => handleMoveSlide('down')}
-                              disabled={index === currentDeck.slides.length - 1}
-                            >
-                              <ChevronDown className="mr-2 h-4 w-4" />
-                              Move Down
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem
-                              onClick={() => removeSlide(slide.id)}
-                              className="text-destructive"
-                            >
-                              <Trash2 className="mr-2 h-4 w-4" />
-                              Delete
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                      {slide.aiGenerated && (
-                        <Badge variant="secondary" className="mt-2 h-5">
-                          <Sparkles className="mr-1 h-3 w-3" />
-                          AI Generated
+                  <div key={slide.id} className="relative">
+                    {/* Slide number indicator */}
+                    <div className="absolute -left-1 top-1 z-10 bg-white border border-gray-200 rounded-full w-5 h-5 flex items-center justify-center text-xs font-medium text-gray-700">
+                      {index + 1}
+                    </div>
+
+                    {/* Themed thumbnail */}
+                    <SlideThumbnail
+                      slideType={slide.type}
+                      title={slide.title}
+                      headline={slide.headline}
+                      theme={currentDeck.theme || 'MODERN'}
+                      isActive={currentSlideIndex === index}
+                      onClick={() => setCurrentSlide(index)}
+                    />
+
+                    {/* Dropdown menu */}
+                    <div className="absolute top-1 right-1 z-10">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-6 w-6 p-0 bg-white/80 hover:bg-white border border-gray-200"
+                          >
+                            <MoreVertical className="h-3 w-3" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onClick={() => duplicateSlide(slide.id)}>
+                            <Copy className="mr-2 h-4 w-4" />
+                            Duplicate
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => handleMoveSlide('up')}
+                            disabled={index === 0}
+                          >
+                            <ChevronUp className="mr-2 h-4 w-4" />
+                            Move Up
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => handleMoveSlide('down')}
+                            disabled={index === currentDeck.slides.length - 1}
+                          >
+                            <ChevronDown className="mr-2 h-4 w-4" />
+                            Move Down
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            onClick={() => removeSlide(slide.id)}
+                            className="text-destructive"
+                          >
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+
+                    {/* AI generated badge */}
+                    {slide.aiGenerated && (
+                      <div className="absolute bottom-1 left-1 z-10">
+                        <Badge variant="secondary" className="h-4 text-xs">
+                          <Sparkles className="mr-1 h-2 w-2" />
+                          AI
                         </Badge>
-                      )}
-                    </CardHeader>
-                  </Card>
+                      </div>
+                    )}
+                  </div>
                 ))}
               </div>
             </ScrollArea>
@@ -405,7 +412,7 @@ export default function EditorPage() {
             <div className="mx-auto max-w-4xl">
               <div className="aspect-video overflow-hidden rounded-lg border shadow-sm">
                 {currentSlide ? (
-                  <SlideRenderer
+                  <EditableSlideRenderer
                     slideType={currentSlide.type}
                     title={currentSlide.title}
                     headline={currentSlide.headline}
@@ -413,6 +420,8 @@ export default function EditorPage() {
                     content={currentSlide.content}
                     theme={currentDeck.theme || 'MODERN'}
                     className="h-full"
+                    isEditable={!previewMode}
+                    onContentChange={(updates) => updateSlideContent(currentSlide.id, updates)}
                   />
                 ) : (
                   <div className="flex aspect-video flex-col justify-center items-center p-12 bg-background">
@@ -482,50 +491,56 @@ export default function EditorPage() {
                     <>
                       <div>
                         <label className="text-sm font-medium">Headline</label>
-                        <Input
-                          value={currentSlide.headline || ''}
-                          onChange={(e) => updateSlideContent(currentSlide.id, { headline: e.target.value })}
-                          placeholder="Enter headline"
-                          className="mt-1"
-                          onSelect={(e) => setSelectedText((e.target as HTMLInputElement).value)}
-                        />
+                        <div className="mt-1">
+                          <RichTextEditor
+                            value={currentSlide.headline || ''}
+                            onChange={(value) => updateSlideContent(currentSlide.id, { headline: value })}
+                            placeholder="Enter headline with formatting..."
+                            minHeight="min-h-[60px]"
+                          />
+                        </div>
                       </div>
 
                       <div>
                         <label className="text-sm font-medium">Subheadline</label>
-                        <Input
-                          value={currentSlide.subheadline || ''}
-                          onChange={(e) => updateSlideContent(currentSlide.id, { subheadline: e.target.value })}
-                          placeholder="Enter subheadline (optional)"
-                          className="mt-1"
-                        />
+                        <div className="mt-1">
+                          <RichTextEditor
+                            value={currentSlide.subheadline || ''}
+                            onChange={(value) => updateSlideContent(currentSlide.id, { subheadline: value })}
+                            placeholder="Enter subheadline with formatting (optional)..."
+                            minHeight="min-h-[60px]"
+                          />
+                        </div>
                       </div>
 
                       <div>
                         <label className="text-sm font-medium">Content</label>
-                        <Textarea
-                          value={currentSlide.content?.paragraph || ''}
-                          onChange={(e) => updateSlideContent(currentSlide.id, { paragraph: e.target.value })}
-                          placeholder="Enter main content"
-                          className="mt-1 min-h-[200px]"
-                          onSelect={(e) => setSelectedText((e.target as HTMLTextAreaElement).value)}
-                        />
+                        <div className="mt-1">
+                          <RichTextEditor
+                            value={currentSlide.content?.paragraph || ''}
+                            onChange={(value) => updateSlideContent(currentSlide.id, { paragraph: value })}
+                            placeholder="Enter main content with rich formatting..."
+                            minHeight="min-h-[200px]"
+                          />
+                        </div>
                       </div>
 
                       <div>
                         <label className="text-sm font-medium">Bullet Points</label>
                         <div className="mt-1 space-y-2">
                           {(currentSlide.content?.bullets || []).map((bullet, index) => (
-                            <Input
-                              key={index}
-                              value={bullet}
-                              onChange={(e) => {
-                                const newBullets = [...(currentSlide.content?.bullets || [])];
-                                newBullets[index] = e.target.value;
-                                updateSlideContent(currentSlide.id, { bullets: newBullets });
-                              }}
-                              placeholder={`Bullet point ${index + 1}`}
-                            />
+                            <div key={index}>
+                              <RichTextEditor
+                                value={bullet}
+                                onChange={(value) => {
+                                  const newBullets = [...(currentSlide.content?.bullets || [])];
+                                  newBullets[index] = value;
+                                  updateSlideContent(currentSlide.id, { bullets: newBullets });
+                                }}
+                                placeholder={`Bullet point ${index + 1} with formatting...`}
+                                minHeight="min-h-[50px]"
+                              />
+                            </div>
                           ))}
                           <Button
                             variant="outline"
@@ -543,12 +558,14 @@ export default function EditorPage() {
 
                       <div>
                         <label className="text-sm font-medium">Speaker Notes</label>
-                        <Textarea
-                          value={currentSlide.notes || ''}
-                          onChange={(e) => updateSlideContent(currentSlide.id, { notes: e.target.value })}
-                          placeholder="Add notes for presenting"
-                          className="mt-1 min-h-[100px]"
-                        />
+                        <div className="mt-1">
+                          <RichTextEditor
+                            value={currentSlide.notes || ''}
+                            onChange={(value) => updateSlideContent(currentSlide.id, { notes: value })}
+                            placeholder="Add formatted notes for presenting..."
+                            minHeight="min-h-[100px]"
+                          />
+                        </div>
                       </div>
                     </>
                   )}

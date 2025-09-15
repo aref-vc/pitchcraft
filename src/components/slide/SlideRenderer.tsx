@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ChartRenderer } from '@/components/charts/ChartRenderer';
 import { getChartById } from '@/components/charts/chart-templates';
+import { RichTextEditor } from '@/components/editor/RichTextEditor';
 import {
   Image as ImageIcon,
   Plus,
@@ -26,6 +27,8 @@ interface SlideRendererProps {
   content?: SlideContent;
   theme: string;
   className?: string;
+  isEditable?: boolean;
+  onContentChange?: (updates: Partial<SlideContent & { headline?: string; subheadline?: string }>) => void;
 }
 
 // Theme configurations
@@ -157,9 +160,103 @@ export function SlideRenderer({
   subheadline,
   content,
   theme: themeName,
-  className
+  className,
+  isEditable = false,
+  onContentChange
 }: SlideRendererProps) {
   const theme = THEMES[themeName as keyof typeof THEMES] || THEMES.MODERN;
+
+  // Helper function to make text editable
+  const makeEditable = (text: string, field: string, className: string = '') => {
+    if (!isEditable || !onContentChange) {
+      return <span className={className}>{text}</span>;
+    }
+
+    return (
+      <span
+        className={cn(className, 'cursor-text hover:bg-blue-500/10 rounded px-1 transition-colors')}
+        contentEditable
+        suppressContentEditableWarning
+        onBlur={(e) => {
+          const newValue = e.target.textContent || '';
+          if (field === 'headline') {
+            onContentChange({ headline: newValue });
+          } else if (field === 'subheadline') {
+            onContentChange({ subheadline: newValue });
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            e.currentTarget.blur();
+          }
+        }}
+      >
+        {text}
+      </span>
+    );
+  };
+
+  // Helper function for rich text editing (with toolbar)
+  const makeRichEditable = (text: string, field: string, className: string = '') => {
+    if (!isEditable || !onContentChange) {
+      return (
+        <div
+          className={className}
+          dangerouslySetInnerHTML={{ __html: text }}
+        />
+      );
+    }
+
+    return (
+      <div className={cn(className, 'min-h-[60px]')}>
+        <RichTextEditor
+          value={text}
+          onChange={(value) => {
+            if (field === 'paragraph') {
+              onContentChange({ content: { ...content, paragraph: value } });
+            }
+          }}
+          placeholder="Enter content..."
+          className="border-0 p-0 bg-transparent"
+          minHeight="min-h-[50px]"
+        />
+      </div>
+    );
+  };
+
+  // Helper function to make bullet points editable
+  const makeEditableBullets = (bullets: string[] | undefined) => {
+    if (!isEditable || !onContentChange) {
+      return bullets?.map((bullet, index) => (
+        <div key={index} className="flex items-start space-x-3">
+          <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
+          <p className={theme.text}>{bullet}</p>
+        </div>
+      ));
+    }
+
+    const currentBullets = bullets || ['Automated data analysis', 'Real-time dashboard', 'Predictive analytics'];
+
+    return currentBullets.map((bullet, index) => (
+      <div key={index} className="flex items-start space-x-3">
+        <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
+        <div className={cn(theme.text, 'flex-1')}>
+          <RichTextEditor
+            value={bullet}
+            onChange={(value) => {
+              const newBullets = [...currentBullets];
+              newBullets[index] = value;
+              onContentChange({ content: { ...content, bullets: newBullets } });
+            }}
+            placeholder="Enter bullet point..."
+            className="border-0 p-0 bg-transparent"
+            minHeight="min-h-[40px]"
+          />
+        </div>
+      </div>
+    ));
+  };
 
   const renderSlideContent = () => {
     switch (slideType) {
@@ -231,31 +328,17 @@ export function SlideRenderer({
           <div className="grid grid-cols-2 gap-8 h-full">
             <div className="space-y-6">
               <div className="space-y-2">
-                <h2 className={cn("text-3xl font-bold", theme.text)}>{headline || 'Our Solution'}</h2>
-                <p className={cn("text-lg", theme.textLight)}>{subheadline}</p>
+                <h2 className={cn("text-3xl font-bold", theme.text)}>
+                  {makeEditable(headline || 'Our Solution', 'headline')}
+                </h2>
+                {subheadline && (
+                  <p className={cn("text-lg", theme.textLight)}>
+                    {makeEditable(subheadline, 'subheadline')}
+                  </p>
+                )}
               </div>
               <div className="space-y-4">
-                {content?.bullets?.map((bullet, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
-                    <p className={theme.text}>{bullet}</p>
-                  </div>
-                )) || (
-                  <>
-                    <div className="flex items-start space-x-3">
-                      <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
-                      <p className={theme.text}>AI-powered automation that saves 5+ hours per week</p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
-                      <p className={theme.text}>Intuitive interface that requires no training</p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
-                      <p className={theme.text}>Seamless integrations with existing tools</p>
-                    </div>
-                  </>
-                )}
+                {makeEditableBullets(content?.bullets)}
               </div>
             </div>
             <div className="flex items-center justify-center">
@@ -375,18 +458,19 @@ export function SlideRenderer({
                   <IconForSlideType type={slideType} />
                 </div>
               </div>
-              <h2 className={cn("text-3xl font-bold", theme.text)}>{headline || title}</h2>
-              {subheadline && <p className={cn("text-lg", theme.textLight)}>{subheadline}</p>}
+              <h2 className={cn("text-3xl font-bold", theme.text)}>
+                {makeEditable(headline || title, 'headline')}
+              </h2>
+              {subheadline && (
+                <p className={cn("text-lg", theme.textLight)}>
+                  {makeEditable(subheadline, 'subheadline')}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-4">
-                {content?.bullets?.map((bullet, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <div className={cn("w-2 h-2 rounded-full mt-2", theme.accent)} />
-                    <p className={theme.text}>{bullet}</p>
-                  </div>
-                ))}
+                {makeEditableBullets(content?.bullets)}
               </div>
               <div>
                 <ImagePlaceholder className="w-full h-40" label="Supporting Visual" />
@@ -395,7 +479,9 @@ export function SlideRenderer({
 
             {content?.paragraph && (
               <Card className={cn("p-6", theme.cardBg, theme.border)}>
-                <p className={cn("text-center", theme.text)}>{content.paragraph}</p>
+                <div className={cn("text-center prose prose-sm max-w-none", theme.text)}>
+                  {makeRichEditable(content.paragraph, 'paragraph')}
+                </div>
               </Card>
             )}
           </div>
