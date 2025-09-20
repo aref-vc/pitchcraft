@@ -59,8 +59,8 @@
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd pitch-deck-generator
+git clone https://github.com/aref-vc/pitchcraft.git
+cd pitchcraft
 ```
 
 2. Install dependencies:
