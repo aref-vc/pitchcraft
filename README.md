@@ -2,7 +2,7 @@
 
 <div align="center">
   <h3>✨ Create compelling pitch decks in minutes with AI assistance</h3>
-  <p>Version 3.0.0</p>
+  <p>Version 4.0.0</p>
 </div>
 
 ## 🚀 Features
@@ -13,10 +13,12 @@
 - **Three-Panel Slide Editor** - Professional editing interface with live preview
 - **Dashboard** - Manage multiple pitch decks with search, filter, and quick actions
 - **Template Library** - Start with proven templates from Y Combinator, Sequoia Capital, 500 Startups, and Classic
-- **✨ NEW: Unique Template Structures** - Each framework generates distinct slide sequences based on their methodology
-- **✨ NEW: Enhanced Template Selection** - Dedicated step in onboarding for proper template choice
-- **✨ NEW: Dark Mode Support** - Full dark/light theme switching with system preference detection
-- **✨ NEW: Comprehensive Mock Data** - Works perfectly without API key for development and testing
+- **🎨 NEW: Professional Theme System** - 6 vibrant themes (Modern, Minimal, Bold, Elegant, Tech, Creative) with gradient backgrounds
+- **✏️ NEW: Inline Rich Text Editing** - Direct slide editing with floating formatting toolbar (bold, italic, underline, font sizes, links, images)
+- **🖼️ NEW: Visual Slide Previews** - Thumbnails reflect actual theme styling in sidebar navigation
+- **🌙 Full Dark Mode Support** - Complete dark/light theme switching with system preference detection
+- **🎯 Unique Template Structures** - Each framework generates distinct slide sequences based on their methodology
+- **📱 Responsive Design** - Optimized layouts for all screen sizes with proper aspect ratios
 
 ### Slide Types Supported
 - Title & Vision
@@ -34,20 +36,24 @@
 - Contact Information
 
 ### Design & Export
-- Professional themes powered by Shadcn UI
-- Dark/Light mode support
-- Export to PDF, PowerPoint, or shareable links
-- Responsive design for all devices
+- **6 Professional Themes** - Modern, Minimal, Bold, Elegant, Tech, Creative with vibrant gradient backgrounds
+- **Floating Text Toolbar** - Rich formatting with bold, italic, underline, font sizes, links, and image uploads
+- **Live Theme Previews** - Slide thumbnails show actual theme styling
+- **Dark/Light Mode** - Complete theme switching with system preference detection
+- **Export Ready** - Structured for PDF, PowerPoint, and shareable link export
+- **Responsive Design** - Optimized for all devices with proper aspect ratios
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 14 with TypeScript
+- **Framework**: Next.js 15.5.3 with TypeScript and Turbopack
+- **React**: React 19.1.0 with modern hooks and state management
 - **UI Library**: Shadcn UI (Radix UI + Tailwind CSS)
-- **State Management**: Zustand
-- **Forms**: React Hook Form + Zod
-- **AI Integration**: Google Gemini API
+- **State Management**: Zustand for editor state
+- **Forms**: React Hook Form + Zod validation
+- **AI Integration**: Google Gemini API with intelligent fallbacks
+- **Rich Text Editing**: ContentEditable API with Selection/Range APIs
 - **Database**: Prisma ORM (PostgreSQL ready)
-- **Styling**: Tailwind CSS
+- **Styling**: Tailwind CSS with CSS variables and glassmorphism effects
 
 ## 📦 Installation
 
@@ -79,7 +85,7 @@ Get your API key at: https://makersuite.google.com/app/apikey
 npm run dev
 ```
 
-Open http://localhost:3003 to see the application.
+Open http://localhost:3000 to see the application.
 
 ## 🎯 Quick Start
 
@@ -136,7 +142,7 @@ vercel
 ### Docker
 ```bash
 docker build -t pitchcraft .
-docker run -p 3003:3000 pitchcraft
+docker run -p 3000:3000 pitchcraft
 ```
 
 ## 📝 API Routes
@@ -159,7 +165,18 @@ Extend `SlideType` enum in `src/types/index.ts`.
 
 ## 🔄 Version History
 
-### v3.0.0 (2025-09-14)
+### v4.0.0 (2025-01-20)
+- **🎨 Professional Theme System**: 6 vibrant themes with gradient backgrounds (Modern, Minimal, Bold, Elegant, Tech, Creative)
+- **✏️ Inline Rich Text Editing**: Direct slide editing with floating formatting toolbar
+  - Bold, italic, underline text formatting
+  - Font size controls and text alignment
+  - Link insertion and image upload capabilities
+  - ContentEditable API with Selection/Range handling
+- **🖼️ Visual Slide Previews**: Thumbnails now reflect actual theme styling in sidebar
+- **📱 Responsive Layout Improvements**: Fixed aspect ratios and container sizing issues
+- **🛠️ Enhanced UX**: Save, Preview & Export functionality with comprehensive chart system
+
+### v3.0.0 (2025-01-14)
 - **✨ Unique Template Structures**: Each framework now generates distinct slide sequences
   - **Sequoia Template**: 11 slides with company purpose and traction focus
   - **Y Combinator Template**: 11 slides with simple, traction-first approach
